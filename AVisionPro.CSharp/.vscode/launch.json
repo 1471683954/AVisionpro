@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "运行 AVisionPro.App",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AVisionPro.App/bin/Debug/net8.0/AVisionPro.App.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/AVisionPro.App",
+      "stopAtEntry": false,
+      "console": "internalConsole"
+    },
+    {
+      "name": "附加到进程",
+      "type": "coreclr",
+      "request": "attach"
+    }
+  ]
+}

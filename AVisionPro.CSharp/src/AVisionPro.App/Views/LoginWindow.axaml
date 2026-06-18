@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AVisionPro.App.ViewModels"
+        x:Class="AVisionPro.App.Views.LoginWindow"
+        x:DataType="vm:LoginWindowViewModel"
+        Title="登录"
+        Width="380" Height="260"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" ColumnDefinitions="Auto,*" Margin="20">
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="用户登录" Classes="app-dialog-title"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="用户名" VerticalAlignment="Center" Margin="0,12,12,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Username}" Margin="0,12,0,0"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="密码" VerticalAlignment="Center" Margin="0,12,12,0"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Password}" PasswordChar="●" Margin="0,12,0,0"/>
+
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}" Foreground="{DynamicResource AppDangerBrush}" Margin="0,12,0,0"/>
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,16,0,0">
+            <Button Content="登录" Classes="primary" IsDefault="True" Click="OnLoginClick"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick"/>
+        </StackPanel>
+    </Grid>
+</Window>

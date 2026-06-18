@@ -1,0 +1,22 @@
+# Archive
+*.tar.gz
+*.zip
+*.7z
+
+# Build output
+**/bin/
+**/obj/
+.vs/
+.idea/
+
+# User-specific
+*.user
+*.suo
+
+# Bundled Qt reference build artifacts
+AVisionPro.CSharp/AVisionPro/.deps/
+AVisionPro.CSharp/AVisionPro/**/*.o
+AVisionPro.CSharp/AVisionPro/moc_*.cpp
+AVisionPro.CSharp/AVisionPro/Makefile
+AVisionPro.CSharp/AVisionPro/.qmake.stash
+AVisionPro.CSharp/AVisionPro/*.pro.user*

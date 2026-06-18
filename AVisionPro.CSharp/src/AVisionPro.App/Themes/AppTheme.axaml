@@ -1,0 +1,56 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 基础色板：工业视觉深色主题 -->
+    <Color x:Key="AppBackgroundColor">#141c26</Color>
+    <Color x:Key="AppSurfaceColor">#171f28</Color>
+    <Color x:Key="AppSurfaceElevatedColor">#1a2430</Color>
+    <Color x:Key="AppInputBackgroundColor">#121820</Color>
+    <Color x:Key="AppToolbarColor">#1a2430</Color>
+    <Color x:Key="AppBorderColor">#354656</Color>
+    <Color x:Key="AppBorderSubtleColor">#2a3848</Color>
+    <Color x:Key="AppTextPrimaryColor">#f0f4f8</Color>
+    <Color x:Key="AppTextSecondaryColor">#d0dae4</Color>
+    <Color x:Key="AppTextMutedColor">#8a9aaa</Color>
+    <Color x:Key="AppAccentColor">#2d6a9f</Color>
+    <Color x:Key="AppAccentStrongColor">#3d7ab8</Color>
+    <Color x:Key="AppAccentHoverColor">#4a90c8</Color>
+    <Color x:Key="AppSuccessColor">#1e6b45</Color>
+    <Color x:Key="AppSuccessHoverColor">#26855a</Color>
+    <Color x:Key="AppWarningColor">#fbbf24</Color>
+    <Color x:Key="AppDangerColor">#e07070</Color>
+    <Color x:Key="AppSelectionColor">#2d4a62</Color>
+    <Color x:Key="AppButtonBackgroundColor">#243444</Color>
+    <Color x:Key="AppButtonHoverColor">#2f4254</Color>
+
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}"/>
+    <SolidColorBrush x:Key="AppSurfaceBrush" Color="{StaticResource AppSurfaceColor}"/>
+    <SolidColorBrush x:Key="AppSurfaceElevatedBrush" Color="{StaticResource AppSurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="AppInputBackgroundBrush" Color="{StaticResource AppInputBackgroundColor}"/>
+    <SolidColorBrush x:Key="AppToolbarBrush" Color="{StaticResource AppToolbarColor}"/>
+    <SolidColorBrush x:Key="AppBorderBrush" Color="{StaticResource AppBorderColor}"/>
+    <SolidColorBrush x:Key="AppBorderSubtleBrush" Color="{StaticResource AppBorderSubtleColor}"/>
+    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="{StaticResource AppTextPrimaryColor}"/>
+    <SolidColorBrush x:Key="AppTextSecondaryBrush" Color="{StaticResource AppTextSecondaryColor}"/>
+    <SolidColorBrush x:Key="AppTextMutedBrush" Color="{StaticResource AppTextMutedColor}"/>
+    <SolidColorBrush x:Key="AppAccentBrush" Color="{StaticResource AppAccentColor}"/>
+    <SolidColorBrush x:Key="AppAccentStrongBrush" Color="{StaticResource AppAccentStrongColor}"/>
+    <SolidColorBrush x:Key="AppAccentHoverBrush" Color="{StaticResource AppAccentHoverColor}"/>
+    <SolidColorBrush x:Key="AppSuccessBrush" Color="{StaticResource AppSuccessColor}"/>
+    <SolidColorBrush x:Key="AppSuccessHoverBrush" Color="{StaticResource AppSuccessHoverColor}"/>
+    <SolidColorBrush x:Key="AppWarningBrush" Color="{StaticResource AppWarningColor}"/>
+    <SolidColorBrush x:Key="AppDangerBrush" Color="{StaticResource AppDangerColor}"/>
+    <SolidColorBrush x:Key="AppSelectionBrush" Color="{StaticResource AppSelectionColor}"/>
+    <SolidColorBrush x:Key="AppButtonBackgroundBrush" Color="{StaticResource AppButtonBackgroundColor}"/>
+    <SolidColorBrush x:Key="AppButtonHoverBrush" Color="{StaticResource AppButtonHoverColor}"/>
+
+    <CornerRadius x:Key="AppCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="AppCornerRadiusSmall">4</CornerRadius>
+    <Thickness x:Key="AppPanelPadding">12</Thickness>
+    <Thickness x:Key="AppWindowMargin">16</Thickness>
+
+    <!-- 覆盖 Fluent 默认 MenuBarHeight=32，避免顶栏菜单文字被裁切 -->
+    <x:Double x:Key="MenuBarHeight">48</x:Double>
+    <Thickness x:Key="MenuBarItemPadding">16,8</Thickness>
+
+</ResourceDictionary>

@@ -1,0 +1,251 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AVisionPro.App.ViewModels"
+        xmlns:fe="using:AVisionPro.App.FlowEditor"
+        x:Class="AVisionPro.App.Views.FlowEditorWindow"
+        x:DataType="vm:FlowEditorViewModel"
+        Title="视觉流程编辑"
+        Width="1280" Height="780"
+        MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        FontSize="13">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Classes="app-toolbar">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="▶  运行" Classes="success" Command="{Binding RunFlowCommand}" IsEnabled="{Binding !ReadOnly}"/>
+                <Button Content="保存方案" Classes="primary" Command="{Binding SaveFlowCommand}"/>
+                <Separator Width="1" Height="24" Background="{DynamicResource AppBorderSubtleBrush}"/>
+                <Button Content="适应" Classes="ghost" Command="{Binding FitCanvasCommand}"/>
+                <Button Content="＋" Classes="ghost" Command="{Binding ZoomInCommand}" Width="36"/>
+                <Button Content="－" Classes="ghost" Command="{Binding ZoomOutCommand}" Width="36"/>
+                <Button Content="1:1" Classes="ghost" Command="{Binding ResetZoomCommand}" Width="40"/>
+                <CheckBox Content="吸附网格" IsChecked="{Binding SnapToGrid}" Margin="8,0,0,0"/>
+                <TextBlock Text="{Binding ZoomText}" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{DynamicResource AppTextSecondaryBrush}"/>
+                <TextBlock Text="（只读）" IsVisible="{Binding ReadOnly}" VerticalAlignment="Center" Foreground="{DynamicResource AppWarningBrush}" Margin="8,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="250,5,*,5,270">
+            <Border Grid.Column="0" MinWidth="160" Background="{DynamicResource AppSurfaceBrush}" Padding="8">
+                <TabControl>
+                    <TabItem Header="流程">
+                        <Grid RowDefinitions="Auto,*" Margin="0,4,0,0">
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
+                                <Button Content="＋" Classes="ghost" Command="{Binding AddFlowCommand}" Width="32" ToolTip.Tip="添加流程"/>
+                                <Button Content="－" Classes="ghost" Command="{Binding DeleteFlowCommand}" Width="32" ToolTip.Tip="删除流程"/>
+                            </StackPanel>
+                            <ListBox x:Name="FlowList"
+                                     Grid.Row="1"
+                                     ItemsSource="{Binding Flows}"
+                                     SelectedItem="{Binding SelectedFlow}"
+                                     ContextRequested="OnFlowListContextRequested">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:FlowDocumentViewModel">
+                                        <TextBlock Text="{Binding Display}" Padding="4,2"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="模块库">
+                        <Grid RowDefinitions="Auto,*" Margin="0,4,0,0">
+                            <TextBlock Grid.Row="0" Text="拖到画布添加" Classes="app-hint" Margin="0,0,0,6"/>
+                            <ScrollViewer Grid.Row="1">
+                                <ItemsControl ItemsSource="{Binding PaletteGroups}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FlowPaletteGroupViewModel">
+                                            <Border Margin="0,0,0,6"
+                                                    Background="{DynamicResource AppInputBackgroundBrush}"
+                                                    BorderBrush="{DynamicResource AppBorderSubtleBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="6"
+                                                    ClipToBounds="True">
+                                                <StackPanel>
+                                                    <Button Background="{Binding HeaderBackground}"
+                                                            BorderBrush="{Binding AccentColor}"
+                                                            BorderThickness="0,0,0,2"
+                                                            CornerRadius="6,6,0,0"
+                                                            Padding="8,7"
+                                                            HorizontalContentAlignment="Stretch"
+                                                            Cursor="Hand"
+                                                            Command="{Binding ToggleExpandedCommand}">
+                                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                                            <Border Grid.Column="0"
+                                                                    Width="4"
+                                                                    Height="16"
+                                                                    CornerRadius="2"
+                                                                    Background="{Binding AccentColor}"
+                                                                    Margin="0,0,8,0"
+                                                                    VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1"
+                                                                       Text="{Binding CategoryName}"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{Binding AccentColor}"
+                                                                       VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="2"
+                                                                       Text="{Binding Items.Count}"
+                                                                       Foreground="{DynamicResource AppTextMutedBrush}"
+                                                                       FontSize="11"
+                                                                       VerticalAlignment="Center"
+                                                                       Margin="0,0,6,0"/>
+                                                            <TextBlock Grid.Column="3"
+                                                                       Text="▼"
+                                                                       Foreground="{DynamicResource AppTextMutedBrush}"
+                                                                       FontSize="10"
+                                                                       VerticalAlignment="Center"
+                                                                       IsVisible="{Binding IsExpanded}"/>
+                                                            <TextBlock Grid.Column="3"
+                                                                       Text="▶"
+                                                                       Foreground="{DynamicResource AppTextMutedBrush}"
+                                                                       FontSize="10"
+                                                                       VerticalAlignment="Center"
+                                                                       IsVisible="{Binding !IsExpanded}"/>
+                                                        </Grid>
+                                                    </Button>
+                                                    <ItemsControl ItemsSource="{Binding Items}"
+                                                                  IsVisible="{Binding IsExpanded}"
+                                                                  Margin="6,4,6,6">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:FlowPaletteItemViewModel">
+                                                                <Border Background="{Binding ItemBackground}"
+                                                                        BorderBrush="{Binding AccentColor}"
+                                                                        BorderThickness="1"
+                                                                        CornerRadius="4"
+                                                                        Margin="0,0,0,4"
+                                                                        Padding="0"
+                                                                        Cursor="Hand"
+                                                                        PointerPressed="OnPalettePointerPressed"
+                                                                        PointerMoved="OnPalettePointerMoved"
+                                                                        PointerReleased="OnPalettePointerReleased">
+                                                                    <Grid ColumnDefinitions="4,*">
+                                                                        <Border Grid.Column="0"
+                                                                                Background="{Binding AccentColor}"
+                                                                                CornerRadius="4,0,0,4"/>
+                                                                        <StackPanel Grid.Column="1" Margin="8,6">
+                                                                            <TextBlock Text="{Binding Display}" Foreground="{DynamicResource AppTextPrimaryBrush}" FontSize="13"/>
+                                                                            <TextBlock Text="{Binding Hint}" Foreground="{DynamicResource AppTextMutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <GridSplitter Grid.Column="1"
+                          MinWidth="5"
+                          MaxWidth="5"
+                          ResizeDirection="Columns"
+                          Cursor="SizeWestEast"/>
+
+            <Grid Grid.Column="2" MinWidth="320" RowDefinitions="Auto,*" Background="{DynamicResource AppBackgroundBrush}">
+                <Border Grid.Row="0" Classes="app-toolbar" Padding="10,6">
+                    <TextBlock Text="画布：双击模块设置参数 · 右侧查看输入输出 · 拖动画布空白处框选 · Ctrl 追加框选 · 绿色端口拖线连接 · Delete 删除"
+                               Classes="app-hint"/>
+                </Border>
+                <Grid Grid.Row="1">
+                    <fe:FlowCanvasControl x:Name="Canvas"/>
+                    <fe:FlowCanvasMinimapControl x:Name="Minimap"
+                                                  HorizontalAlignment="Right"
+                                                  VerticalAlignment="Bottom"
+                                                  Margin="0,0,10,10"/>
+                </Grid>
+            </Grid>
+
+            <GridSplitter Grid.Column="3"
+                          MinWidth="5"
+                          MaxWidth="5"
+                          ResizeDirection="Columns"
+                          Cursor="SizeWestEast"/>
+
+            <Border Grid.Column="4" MinWidth="200" Background="{DynamicResource AppSurfaceBrush}" Padding="10">
+                <ScrollViewer>
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="模块信息" FontWeight="SemiBold" Foreground="#f0f4f8"/>
+                        <Panel>
+                            <TextBlock Text="请在画布中选择一个模块" Foreground="#b0bec8" IsVisible="{Binding SelectedNodeInfo, Converter={x:Static ObjectConverters.IsNull}}"/>
+                            <StackPanel Spacing="8" IsVisible="{Binding SelectedNodeInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <TextBlock Text="{Binding SelectedNodeInfo.Title}" FontSize="16" FontWeight="SemiBold" Foreground="#f0f4f8"/>
+                                <TextBlock Foreground="#d0dae4">
+                                    <Run Text="类型: "/>
+                                    <Run Text="{Binding SelectedNodeInfo.TypeName}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding SelectedNodeInfo.Hint}" Foreground="#b0bec8" TextWrapping="Wrap"/>
+                                <TextBlock Foreground="#d0dae4">
+                                    <Run Text="启用: "/>
+                                    <Run Text="{Binding SelectedNodeInfo.Enabled}"/>
+                                </TextBlock>
+                                <TextBlock Text="上游连接" FontWeight="SemiBold" Foreground="#f0f4f8"/>
+                                <TextBlock Text="{Binding SelectedNodeInfo.IncomingText}" Foreground="#d0dae4" TextWrapping="Wrap"/>
+                                <TextBlock Text="下游连接" FontWeight="SemiBold" Foreground="#f0f4f8"/>
+                                <TextBlock Text="{Binding SelectedNodeInfo.OutgoingText}" Foreground="#d0dae4" TextWrapping="Wrap"/>
+                                <TextBlock Text="输入集合" FontWeight="SemiBold" Foreground="#f0f4f8"/>
+                                <Border BorderBrush="#2a3848" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,4,0,0">
+                                    <Grid RowDefinitions="Auto,*">
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,52,*" Margin="0,0,0,4">
+                                            <TextBlock Grid.Column="0" Text="名称" FontSize="11" Foreground="#8a9aaa"/>
+                                            <TextBlock Grid.Column="1" Text="类型" FontSize="11" Foreground="#8a9aaa"/>
+                                            <TextBlock Grid.Column="2" Text="值" FontSize="11" Foreground="#8a9aaa"/>
+                                        </Grid>
+                                        <ItemsControl Grid.Row="1" ItemsSource="{Binding SelectedNodeInfo.Inputs}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid ColumnDefinitions="*,52,*" Margin="0,2">
+                                                        <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="#b8c9d9" TextWrapping="Wrap"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding TypeName}" Foreground="#6a9fd8"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Value}" Foreground="#d0dae4" TextWrapping="Wrap"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="输出集合" FontWeight="SemiBold" Foreground="#f0f4f8" Margin="0,8,0,0"/>
+                                <Border BorderBrush="#2a3848" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,4,0,0">
+                                    <Grid RowDefinitions="Auto,*">
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,52,*" Margin="0,0,0,4">
+                                            <TextBlock Grid.Column="0" Text="名称" FontSize="11" Foreground="#8a9aaa"/>
+                                            <TextBlock Grid.Column="1" Text="类型" FontSize="11" Foreground="#8a9aaa"/>
+                                            <TextBlock Grid.Column="2" Text="值" FontSize="11" Foreground="#8a9aaa"/>
+                                        </Grid>
+                                        <ItemsControl Grid.Row="1" ItemsSource="{Binding SelectedNodeInfo.Outputs}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid ColumnDefinitions="*,52,*" Margin="0,2">
+                                                        <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="#b8c9d9" TextWrapping="Wrap"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding TypeName}" Foreground="#6a9fd8"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Value}" Foreground="#d0dae4" TextWrapping="Wrap"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="运行状态" FontWeight="SemiBold" Foreground="#f0f4f8" Margin="0,8,0,0"/>
+                                <TextBlock Text="{Binding SelectedNodeInfo.RunStateText}" Foreground="{Binding SelectedNodeInfo.RunStateBrush}"/>
+                                <TextBlock Foreground="#d0dae4">
+                                    <Run Text="耗时: "/>
+                                    <Run Text="{Binding SelectedNodeInfo.DurationText}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Panel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="app-statusbar" Padding="10,6">
+            <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusForeground}" FontSize="13"/>
+        </Border>
+    </Grid>
+</Window>

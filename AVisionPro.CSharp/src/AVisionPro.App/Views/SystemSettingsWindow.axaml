@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AVisionPro.App.ViewModels"
+        x:Class="AVisionPro.App.Views.SystemSettingsWindow"
+        x:DataType="vm:SystemSettingsViewModel"
+        Title="系统设置"
+        Width="400" Height="260"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+            <Button Content="保存" Classes="primary" Click="OnSaveClick" IsEnabled="{Binding CanEdit}"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick"/>
+        </StackPanel>
+
+        <Border Classes="app-panel">
+            <StackPanel Spacing="12">
+                <TextBlock Text="图像窗口排列" Classes="app-section-title"/>
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="行数"/>
+                    <NumericUpDown Grid.Row="0" Grid.Column="1" Minimum="1" Maximum="4" Value="{Binding LayoutRows}" IsEnabled="{Binding CanEdit}"/>
+                    <TextBlock Grid.Row="1" Text="列数" Margin="0,8,0,0"/>
+                    <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="1" Maximum="4" Value="{Binding LayoutCols}" IsEnabled="{Binding CanEdit}" Margin="0,8,0,0"/>
+                    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding LayoutPreview}" Classes="app-hint" Margin="0,8,0,0"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</Window>

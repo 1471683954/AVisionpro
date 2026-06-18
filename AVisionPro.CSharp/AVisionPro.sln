@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{130FCD99-30D8-4601-B9F7-A140866E2B94}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.Core", "src\AVisionPro.Core\AVisionPro.Core.csproj", "{D140B412-28A1-498B-9801-61DFC4D8EA56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.Devices", "src\AVisionPro.Devices\AVisionPro.Devices.csproj", "{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.Flow", "src\AVisionPro.Flow\AVisionPro.Flow.csproj", "{20381243-15DA-4838-A445-8AD29E331850}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.Auth", "src\AVisionPro.Auth\AVisionPro.Auth.csproj", "{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.App", "src\AVisionPro.App\AVisionPro.App.csproj", "{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AVisionPro.Scripting", "src\AVisionPro.Scripting\AVisionPro.Scripting.csproj", "{8E15B587-E016-4980-95D6-7A0B32EC21C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D140B412-28A1-498B-9801-61DFC4D8EA56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D140B412-28A1-498B-9801-61DFC4D8EA56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D140B412-28A1-498B-9801-61DFC4D8EA56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D140B412-28A1-498B-9801-61DFC4D8EA56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20381243-15DA-4838-A445-8AD29E331850}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20381243-15DA-4838-A445-8AD29E331850}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20381243-15DA-4838-A445-8AD29E331850}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20381243-15DA-4838-A445-8AD29E331850}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E15B587-E016-4980-95D6-7A0B32EC21C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E15B587-E016-4980-95D6-7A0B32EC21C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E15B587-E016-4980-95D6-7A0B32EC21C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E15B587-E016-4980-95D6-7A0B32EC21C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D140B412-28A1-498B-9801-61DFC4D8EA56} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+		{20381243-15DA-4838-A445-8AD29E331850} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+		{B7E8F1A2-3C4D-5E6F-7890-ABCDEF123456} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+		{C382B5A5-94A1-4C0C-A68D-5071F5DC4E2E} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+		{8E15B587-E016-4980-95D6-7A0B32EC21C8} = {130FCD99-30D8-4601-B9F7-A140866E2B94}
+	EndGlobalSection
+EndGlobal

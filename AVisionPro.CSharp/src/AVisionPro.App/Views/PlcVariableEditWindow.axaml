@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AVisionPro.App.Views.PlcVariableEditWindow"
+        Width="400" Height="360"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,16,0,0">
+            <Button Content="确定" Classes="primary" IsDefault="True" Click="OnOkClick" MinWidth="80"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick" MinWidth="80"/>
+        </StackPanel>
+
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2" x:Name="TitleText" Classes="app-dialog-title"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="变量名:" VerticalAlignment="Center" Margin="0,10,12,0"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="NameBox" Margin="0,10,0,0"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="DB 块号:" VerticalAlignment="Center" Margin="0,10,12,0"/>
+            <NumericUpDown Grid.Row="2" Grid.Column="1" x:Name="DbBox" Minimum="1" Maximum="65535" Margin="0,10,0,0"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="字节偏移:" VerticalAlignment="Center" Margin="0,10,12,0"/>
+            <NumericUpDown Grid.Row="3" Grid.Column="1" x:Name="OffsetBox" Minimum="0" Maximum="65535" Margin="0,10,0,0"/>
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="数据类型:" VerticalAlignment="Center" Margin="0,10,12,0"/>
+            <ComboBox Grid.Row="4" Grid.Column="1" x:Name="TypeBox" Margin="0,10,0,0"/>
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="字节长度:" VerticalAlignment="Center" Margin="0,10,12,0"/>
+            <NumericUpDown Grid.Row="5" Grid.Column="1" x:Name="ByteSizeBox" Minimum="1" Maximum="256" Margin="0,10,0,0"/>
+        </Grid>
+    </DockPanel>
+</Window>

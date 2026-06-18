@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AVisionPro.App.ViewModels"
+        x:Class="AVisionPro.App.Views.PlcSettingsWindow"
+        x:DataType="vm:PlcSettingsViewModel"
+        Title="PLC 通信设置"
+        Width="860" Height="560"
+        MinWidth="780" MinHeight="460"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="{StaticResource AppWindowMargin}">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+            <Button Content="保存" Classes="primary" Click="OnSaveClick" IsEnabled="{Binding CanEdit}"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick"/>
+        </StackPanel>
+
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0" Classes="app-panel" Margin="0,0,0,12">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="连接参数" Classes="app-section-title"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="PLC 连接:" VerticalAlignment="Center"/>
+                        <Button Content="{Binding ConnectionToggleText}"
+                                Command="{Binding ToggleConnectionCommand}"
+                                IsEnabled="{Binding CanEdit}"
+                                MinWidth="140"/>
+                        <TextBlock Text="{Binding ConnectionStatusText}"
+                                   Foreground="{Binding ConnectionStatusForeground}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="PLC IP 地址:" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Ip}" IsReadOnly="{Binding ReadOnly}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="机架号 (Rack):" VerticalAlignment="Center" Margin="0,8,12,0"/>
+                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding Rack}" Minimum="0" Maximum="7" IsEnabled="{Binding CanEdit}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="槽位号 (Slot):" VerticalAlignment="Center" Margin="0,8,12,0"/>
+                        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Slot}" Minimum="0" Maximum="31" IsEnabled="{Binding CanEdit}" Margin="0,8,0,0"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="轮询间隔:" VerticalAlignment="Center" Margin="0,8,12,0"/>
+                        <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding PollIntervalMs}" Minimum="100" Maximum="60000" IsEnabled="{Binding CanEdit}" Margin="0,8,0,0"/>
+                    </Grid>
+
+                    <TextBlock Text="开启连接后按轮询间隔检测触发变量；状态会保存，下次启动自动恢复。"
+                               Classes="app-hint"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Classes="app-panel" ClipToBounds="True">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <TextBlock Grid.Row="0" Text="变量地址表" Classes="app-section-title"/>
+
+                    <Border x:Name="VariableTableHost" Grid.Row="1" ClipToBounds="True"/>
+
+                    <Grid Grid.Row="2"
+                          ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,12,Auto,Auto,Auto,Auto,*,Auto,220"
+                          Classes="app-actionbar">
+                        <Button Grid.Column="0" Content="添加" Click="OnAddVariableClick" IsEnabled="{Binding CanEdit}"/>
+                        <Button Grid.Column="1" Content="编辑" Click="OnEditVariableClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="2" Content="删除" Click="OnRemoveVariableClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="3" Content="↑ 上移" Click="OnMoveVariableUpClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="4" Content="↓ 下移" Click="OnMoveVariableDownClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="6" Content="读取" Click="OnReadSelectedClick" Margin="8,0,0,0"/>
+                        <Button Grid.Column="7" Content="写入" Click="OnWriteSelectedClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="8" Content="全部读取" Click="OnReadAllClick" Margin="8,0,0,0"/>
+                        <Button Grid.Column="9" Content="触发流程..." Click="OnFlowTriggersClick" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="11" Text="写入值:" VerticalAlignment="Center" Margin="8,0,8,0"/>
+                        <TextBox Grid.Column="12" Text="{Binding WriteValue}" Watermark="Bool: 0/1, String: 文本" IsReadOnly="{Binding ReadOnly}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

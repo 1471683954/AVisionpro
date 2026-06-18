@@ -1,0 +1,9 @@
+{
+  "dotnet.defaultSolution": "AVisionPro.sln",
+  "dotnet.dotnetPath": "/home/YM/.dotnet/dotnet",
+  "omnisharp.dotnetPath": "/home/YM/.dotnet/dotnet",
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

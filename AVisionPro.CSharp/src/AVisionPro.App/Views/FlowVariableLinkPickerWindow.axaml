@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:AVisionPro.App.Views"
+        x:Class="AVisionPro.App.Views.FlowVariableLinkPickerWindow"
+        Title="绑定变量"
+        Width="560" Height="480"
+        MinWidth="480" MinHeight="360"
+        WindowStartupLocation="CenterOwner"
+        FontSize="13">
+
+    <DockPanel Margin="{StaticResource AppWindowMargin}">
+        <StackPanel DockPanel.Dock="Bottom" Classes="app-actionbar" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="OkButton" Content="确定" Classes="primary" IsDefault="True" Click="OnOkClick" MinWidth="80"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick" MinWidth="80"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,10">
+            <TextBlock x:Name="HintText" Classes="app-hint" TextWrapping="Wrap"/>
+            <TextBlock Text="展开树节点选择末级变量；双击末级节点可快速确定。"
+                       Foreground="{DynamicResource AppTextMutedBrush}" FontSize="12"/>
+        </StackPanel>
+
+        <Border BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="4">
+            <TreeView x:Name="LinkTree"
+                      Background="{DynamicResource AppInputBackgroundBrush}"
+                      MinHeight="280"
+                      DoubleTapped="OnTreeDoubleTapped">
+                <TreeView.ItemTemplate>
+                    <TreeDataTemplate ItemsSource="{Binding Children}"
+                                        x:DataType="views:FlowVariableLinkTreeItem">
+                        <TextBlock Text="{Binding Title}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,2"/>
+                    </TreeDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+        </Border>
+    </DockPanel>
+</Window>

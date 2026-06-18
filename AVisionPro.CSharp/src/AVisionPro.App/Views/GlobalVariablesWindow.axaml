@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AVisionPro.App.ViewModels"
+        xmlns:models="using:AVisionPro.Core.Models"
+        x:Class="AVisionPro.App.Views.GlobalVariablesWindow"
+        x:DataType="vm:GlobalVariablesViewModel"
+        Title="全局变量"
+        Width="960" Height="620"
+        MinWidth="820" MinHeight="480"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="{StaticResource AppWindowMargin}">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+            <Button Content="保存" Classes="primary" Click="OnSaveClick" IsEnabled="{Binding CanEdit}"/>
+            <Button Content="取消" IsCancel="True" Click="OnCancelClick"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="240,12,*">
+            <Border Grid.Column="0" Classes="app-panel">
+                <DockPanel LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Top" Text="分组" Classes="app-section-title"/>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                        <Button Content="添加" Click="OnAddGroupClick" IsEnabled="{Binding CanEdit}"/>
+                        <Button Content="重命名" Click="OnRenameGroupClick" IsEnabled="{Binding CanEdit}"/>
+                        <Button Content="删除" Click="OnRemoveGroupClick" IsEnabled="{Binding CanEdit}"/>
+                    </StackPanel>
+                    <ListBox ItemsSource="{Binding Groups}"
+                             SelectedItem="{Binding SelectedGroup}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:GlobalVariableGroup">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Classes="app-panel">
+                <DockPanel LastChildFill="True">
+                    <TextBox DockPanel.Dock="Top"
+                             Text="{Binding SearchText}"
+                             Watermark="搜索变量名..."
+                             Margin="0,0,0,8"/>
+
+                    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,12,Auto,*,Auto" Margin="0,8,0,0">
+                        <Button Grid.Column="0" Content="添加" Click="OnAddVariableClick" IsEnabled="{Binding CanEdit}"/>
+                        <Button Grid.Column="1" Content="编辑" Click="OnEditVariableClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="2" Content="删除" Click="OnRemoveVariableClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="3" Content="↑ 上移" Click="OnMoveVariableUpClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <Button Grid.Column="4" Content="↓ 下移" Click="OnMoveVariableDownClick" IsEnabled="{Binding CanEdit}" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="6" Text="写入值:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="7" Text="{Binding WriteValue}" Margin="8,0,8,0"
+                                 IsReadOnly="{Binding ReadOnly}"
+                                 Watermark="修改变量值后点击「写入值」"/>
+                        <Button Grid.Column="8" Content="写入值" Click="OnApplyValueClick" IsEnabled="{Binding CanEdit}"/>
+                    </Grid>
+
+                    <DataGrid ItemsSource="{Binding FilteredVariables}"
+                              SelectedItem="{Binding SelectedVariable}"
+                              AutoGenerateColumns="False"
+                              CanUserReorderColumns="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="Horizontal"
+                              HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="变量名" Binding="{Binding Name}" Width="140"/>
+                            <DataGridTextColumn Header="类型" Binding="{Binding DataType}" Width="80"/>
+                            <DataGridTextColumn Header="当前值" Binding="{Binding Value}" Width="120"/>
+                            <DataGridTextColumn Header="备注" Binding="{Binding Description}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

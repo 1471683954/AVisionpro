@@ -1,0 +1,299 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AVisionPro.App.App"
+             xmlns:local="using:AVisionPro.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://AVisionPro.App/Themes/AppTheme.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml"/>
+
+        <!-- 窗口与字体 -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="RequestedThemeVariant" Value="Dark"/>
+        </Style>
+
+        <!-- 布局组件 -->
+        <Style Selector="Border.app-panel">
+            <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadius}"/>
+            <Setter Property="Padding" Value="{StaticResource AppPanelPadding}"/>
+        </Style>
+
+        <Style Selector="Border.app-toolbar">
+            <Setter Property="Background" Value="{DynamicResource AppToolbarBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+
+        <Style Selector="Border.app-statusbar">
+            <Setter Property="Background" Value="{DynamicResource AppToolbarBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,1,0,0"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+
+        <Style Selector="Border.app-controlbar">
+            <Setter Property="Background" Value="{DynamicResource AppToolbarBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+        </Style>
+
+        <Style Selector="Border.app-table-header">
+            <Setter Property="Background" Value="{DynamicResource AppToolbarBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+
+        <Style Selector="StackPanel.app-actionbar">
+            <Setter Property="Orientation" Value="Horizontal"/>
+            <Setter Property="Spacing" Value="8"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+
+        <Style Selector="TextBlock.app-col-header">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextMutedBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="TextBlock.app-section-title">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style Selector="TextBlock.app-hint">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextMutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style Selector="TextBlock.app-dialog-title">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- 按钮 -->
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource AppButtonBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppButtonHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{DynamicResource AppAccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppAccentStrongBrush}"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppAccentHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.success">
+            <Setter Property="Background" Value="{DynamicResource AppSuccessBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#26855a"/>
+        </Style>
+        <Style Selector="Button.success:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppSuccessHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="#5c2d2d"/>
+            <Setter Property="Foreground" Value="#ffd0d0"/>
+            <Setter Property="BorderBrush" Value="#7a3a3a"/>
+        </Style>
+
+        <Style Selector="Button.ghost">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+        </Style>
+
+        <!-- 输入控件 -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+            <Setter Property="MinHeight" Value="32"/>
+        </Style>
+
+        <Style Selector="NumericUpDown">
+            <Setter Property="FormatString" Value="0"/>
+            <Setter Property="Increment" Value="1"/>
+            <Setter Property="ParsingNumberStyle" Value="Integer"/>
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+            <Setter Property="MinHeight" Value="32"/>
+        </Style>
+
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+        </Style>
+
+        <!-- 列表与表格 -->
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{StaticResource AppCornerRadiusSmall}"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppSelectionBrush}"/>
+        </Style>
+        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#243444"/>
+        </Style>
+
+        <Style Selector="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="CanUserResizeColumns" Value="True"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- 标签页 -->
+        <Style Selector="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextMutedBrush}"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="TabItem:selected">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+        </Style>
+
+        <!-- 分割条 -->
+        <Style Selector="GridSplitter">
+            <Setter Property="Background" Value="{DynamicResource AppBorderSubtleBrush}"/>
+        </Style>
+        <Style Selector="GridSplitter:pointerover">
+            <Setter Property="Background" Value="{DynamicResource AppAccentHoverBrush}"/>
+        </Style>
+        <Style Selector="GridSplitter:pressed">
+            <Setter Property="Background" Value="{DynamicResource AppAccentStrongBrush}"/>
+        </Style>
+
+        <!-- 菜单栏：Fluent 主题默认 Height=32，须显式覆盖否则顶栏文字会被裁切 -->
+        <Style Selector="Menu">
+            <Setter Property="Background" Value="{DynamicResource AppToolbarBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Height" Value="{DynamicResource MenuBarHeight}"/>
+            <Setter Property="MinHeight" Value="{DynamicResource MenuBarHeight}"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="ClipToBounds" Value="False"/>
+        </Style>
+        <Style Selector="Menu /template/ Border">
+            <Setter Property="ClipToBounds" Value="False"/>
+        </Style>
+        <Style Selector="Menu > MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="Padding" Value="{DynamicResource MenuBarItemPadding}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Menu > MenuItem /template/ Border#PART_LayoutRoot">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="{DynamicResource MenuBarHeight}"/>
+        </Style>
+        <Style Selector="Menu > MenuItem /template/ ContentPresenter#PART_HeaderPresenter">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style Selector="Menu > MenuItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppButtonHoverBrush}"/>
+        </Style>
+        <Style Selector="MenuItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppButtonHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Menu.app-menubar">
+            <Setter Property="Height" Value="{DynamicResource MenuBarHeight}"/>
+            <Setter Property="MinHeight" Value="{DynamicResource MenuBarHeight}"/>
+            <Setter Property="Padding" Value="8,0"/>
+        </Style>
+        <Style Selector="Menu.app-menubar > MenuItem">
+            <Setter Property="Padding" Value="{DynamicResource MenuBarItemPadding}"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- 滚动区域 -->
+        <Style Selector="ScrollViewer.app-log">
+            <Setter Property="Background" Value="{DynamicResource AppInputBackgroundBrush}"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+
+        <!-- 脚本补全 -->
+        <Style Selector="ListBox.script-completion-list">
+            <Setter Property="Background" Value="{DynamicResource AppSurfaceElevatedBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}"/>
+            <Setter Property="FontFamily" Value="Cascadia Code, Consolas, monospace"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="ListBox.script-completion-list ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AppSelectionBrush}"/>
+        </Style>
+        <Style Selector="ListBox.script-completion-list ListBoxItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#243444"/>
+        </Style>
+    </Application.Styles>
+</Application>

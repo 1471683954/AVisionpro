@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fe="using:AVisionPro.App.FlowEditor"
+        x:Class="AVisionPro.App.Views.FlowNodeSettingsWindow"
+        Width="540" Height="520"
+        MinWidth="480" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        FontSize="13">
+
+    <DockPanel Margin="{StaticResource AppWindowMargin}">
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+            <TextBlock x:Name="ErrorText" Foreground="{DynamicResource AppDangerBrush}" TextWrapping="Wrap" IsVisible="False"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button x:Name="RunButton" Content="▶ 运行" Classes="success" Click="OnRunClick" MinWidth="88"/>
+                <Button Content="确定" Classes="primary" Click="OnOkClick" MinWidth="80"/>
+                <Button Content="取消" IsCancel="True" Click="OnCancelClick" MinWidth="80"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer x:Name="SettingsScrollViewer">
+            <StackPanel Spacing="12">
+                <StackPanel x:Name="RunPanel" Spacing="10"/>
+                <fe:ReadPlcVariablesPanel x:Name="ReadPlcVariablesPanel" IsVisible="False"/>
+                <fe:BranchConditionsPanel x:Name="BranchConditionsPanel" IsVisible="False"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <fe:CSharpScriptPanel x:Name="CSharpScriptPanel"
+                              IsVisible="False"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"/>
+    </DockPanel>
+</Window>

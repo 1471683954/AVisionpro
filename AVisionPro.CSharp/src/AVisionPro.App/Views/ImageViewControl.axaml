@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AVisionPro.App.ViewModels"
+             xmlns:views="using:AVisionPro.App.Views"
+             x:Class="AVisionPro.App.Views.ImageViewControl"
+             x:DataType="vm:ImageSlotViewModel"
+             MinWidth="200"
+             MinHeight="200"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch">
+    <Border BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" Background="{DynamicResource AppBackgroundBrush}">
+        <Grid RowDefinitions="*,Auto">
+            <Grid Grid.Row="0">
+                <views:ImageViewportControl x:Name="Viewport"
+                                            Image="{Binding Image}"
+                                            ResultState="{Binding ResultState}"
+                                            RenderOptions.BitmapInterpolationMode="None"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"/>
+
+                <Border HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="8"
+                        Padding="12,6"
+                        CornerRadius="4"
+                        Background="{Binding ResultBackground}"
+                        IsVisible="{Binding HasResult}">
+                    <TextBlock Text="{Binding ResultLabel}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Classes="app-statusbar"
+                    Padding="6,3"
+                    BorderThickness="0,1,0,0">
+                <TextBlock Text="{Binding PixelInfoText}"
+                           FontFamily="Consolas,Courier New,monospace"
+                           FontSize="12"
+                           Foreground="{DynamicResource AppTextSecondaryBrush}"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
